@@ -3,89 +3,1110 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>BTVP HIGH SCHOOL | College Management System</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/admin-ui.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BTVP HIGH SCHOOL | Student Management</title>
+
+    <meta name="description"
+          content="Welcome to BTVP HIGH SCHOOL - Education, Excellence and Success.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #24344b;
+            background: #f5f7fb;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        .site-header {
+            background: #ffffff;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,.08);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #173d75;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            background: #173d75;
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+            border-radius: 10px;
+        }
+
+        .brand-name {
+            display: block;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .brand-subtitle {
+            display: block;
+            font-size: 10px;
+            color: #66758b;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .main-nav a {
+            color: #34445d;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .main-nav a:hover {
+            color: #2874dc;
+        }
+
+        .nav-login {
+            background: #173d75;
+            color: white !important;
+            padding: 11px 17px;
+            border-radius: 7px;
+        }
+
+        /* HERO BACKGROUND */
+
+        .hero {
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            color: white;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(10, 35, 70, .88),
+                    rgba(10, 35, 70, .55)
+                ),
+                url("./images/school-background.jpeg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            align-items: center;
+            gap: 70px;
+            padding-top: 65px;
+            padding-bottom: 65px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 7px 13px;
+            border: 1px solid rgba(255,255,255,.35);
+            background: rgba(255,255,255,.12);
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 48px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            max-width: 620px;
+            color: #e3eaf5;
+            margin-bottom: 25px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 19px;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-white {
+            background: white;
+            color: #173d75;
+        }
+
+        .btn-outline {
+            color: white;
+            border: 1px solid rgba(255,255,255,.5);
+            background: transparent;
+        }
+
+        .btn-primary {
+            background: #2874dc;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: .88;
+        }
+
+        .hero-panel {
+            background: rgba(255,255,255,.14);
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 16px;
+            padding: 25px;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-panel h2 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .hero-panel p {
+            font-size: 13px;
+            color: #e3eaf5;
+            margin-bottom: 18px;
+        }
+
+        .hero-panel-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hero-panel-icon {
+            background: rgba(255,255,255,.2);
+            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+        }
+
+        /* STUDENT SEARCH */
+
+        .search-section {
+            padding: 40px 0;
+            background: #edf2f9;
+        }
+
+        .search-card {
+            max-width: 700px;
+            margin: auto;
+            padding: 28px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.06);
+        }
+
+        .search-card h2 {
+            margin-bottom: 8px;
+            color: #173d75;
+        }
+
+        .search-card p {
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 20px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid #d5deeb;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        /* COMMON SECTIONS */
+
+        .section {
+            padding: 75px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            color: #173d75;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            max-width: 750px;
+            margin: 0 auto 35px;
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            padding: 28px;
+            background: white;
+            border-radius: 13px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #173d75;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .light-section {
+            background: #edf2f9;
+        }
+
+        /* GALLERY */
+
+        .gallery-section {
+            background: #f7f9fc;
+        }
+
+        .gallery-note {
+            text-align: center;
+            color: #687386;
+            font-size: 12px;
+            margin: -15px 0 25px;
+        }
+
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .gallery-filter {
+            border: 1px solid #d7deea;
+            background: white;
+            color: #26364d;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .gallery-filter.active,
+        .gallery-filter:hover {
+            background: #174ea6;
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,.08);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 240px;
+            display: block;
+            object-fit: cover;
+            transition: transform .4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            padding: 14px;
+            font-weight: bold;
+        }
+
+        .gallery-item.hidden {
+            display: none;
+        }
+
+        /* IMAGE MODAL */
+
+        .gallery-modal {
+            display: none;
+            position: fixed;
+            z-index: 5000;
+            inset: 0;
+            background: rgba(0,0,0,.92);
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .gallery-modal.show {
+            display: flex;
+        }
+
+        .gallery-modal img {
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+        }
+
+        .gallery-close {
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            color: white;
+            background: none;
+            border: none;
+            font-size: 42px;
+            cursor: pointer;
+        }
+
+        /* CONTACT */
+
+        .contact-panel {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 13px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+        }
+
+        .contact-panel h3 {
+            color: #173d75;
+            margin-bottom: 10px;
+        }
+
+        .contact-panel p {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* FOOTER */
+
+        .site-footer {
+            background: #142d50;
+            color: white;
+            padding: 25px 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-inner p {
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #dce6f5;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+            .header-inner {
+                flex-direction: column;
+            }
+
+            .main-nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .card-grid,
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main-nav {
+                gap: 12px;
+            }
+
+            .main-nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .card-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-form button {
+                width: 100%;
+            }
+
+            .section {
+                padding: 50px 0;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<header>
-    <h1>🎓 BTVP HIGH SCHOOL</h1>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#students">Students</a>
-        <a href="#courses">Courses</a>
-        <a href="#tests">Weekly Tests</a>
-        <a href="#staff">Staff</a>
-    </nav>
+<!-- HEADER -->
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a class="brand" href="#home">
+            <span class="brand-logo">B</span>
+
+            <span>
+                <span class="brand-name">BTVP HIGH SCHOOL</span>
+                <span class="brand-subtitle">
+                    Education · Excellence · Success
+                </span>
+            </span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="#home">Home</a>
+            <a href="#about">About College</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#staff">Staff</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#contact">Contact</a>
+            <a href="#contact" class="nav-login">Admin / Staff Login</a>
+        </nav>
+
+    </div>
 </header>
 
-<main class="dashboard-container" id="home">
 
-    <section class="dashboard-heading">
-        <div>
-            <h2>Welcome to BTVP HIGH SCHOOL!</h2>
-            <p>College Management System – Project Demonstration</p>
+<main>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="container hero-inner">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    WELCOME TO OUR INSTITUTION
+                </span>
+
+                <h1>
+                    Building Knowledge.<br>
+                    Shaping the Future.
+                </h1>
+
+                <p>
+                    Welcome to BTVP HIGH SCHOOL. We are committed to
+                    quality education, student development, and creating
+                    a supportive environment where every student can grow
+                    and succeed.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#student-search" class="btn btn-white">
+                        Search Student Results
+                    </a>
+
+                    <a href="#about" class="btn btn-outline">
+                        Discover Our School
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="hero-panel">
+
+                <h2>Student Information Portal</h2>
+
+                <p>
+                    Access student information using the registration
+                    number provided by the school.
+                </p>
+
+                <div class="hero-panel-item">
+                    <span class="hero-panel-icon">&#10003;</span>
+                    Student information lookup
+                </div>
+
+                <div class="hero-panel-item">
+                    <span class="hero-panel-icon">&#128218;</span>
+                    Academic information
+                </div>
+
+                <div class="hero-panel-item">
+                    <span class="hero-panel-icon">&#128274;</span>
+                    Staff and administrator access
+                </div>
+
+            </div>
+
         </div>
-        <span class="badge badge-primary">PUBLIC DEMO</span>
     </section>
 
-    <section class="grid-2">
-        <article class="action-card" id="students">
-            <div class="icon">👨‍🎓</div>
-            <h3>Student Management</h3>
-            <p>Manage student details and organize records class-wise.</p>
-            <span class="btn">Student Module</span>
-        </article>
 
-        <article class="action-card" id="courses">
-            <div class="icon">📚</div>
-            <h3>Course Management</h3>
-            <p>View and manage courses configured in the school system.</p>
-            <span class="btn">Course Module</span>
-        </article>
+    <!-- STUDENT SEARCH DEMO -->
 
-        <article class="action-card" id="tests">
-            <div class="icon">📝</div>
-            <h3>Weekly Test Management</h3>
-            <p>Enter class-wise marks and review academic performance.</p>
-            <span class="btn">Weekly Test Module</span>
-        </article>
+    <section class="search-section" id="student-search">
 
-        <article class="action-card" id="staff">
-            <div class="icon">👨‍🏫</div>
-            <h3>Staff Management</h3>
-            <p>Manage staff accounts and access through the private system.</p>
-            <span class="btn">Staff Module</span>
-        </article>
+        <div class="container">
+
+            <div class="search-card">
+
+                <h2>Find Student Information</h2>
+
+                <p>
+                    This public demonstration does not connect to the
+                    private student database. Use the local Java
+                    application for actual student searches.
+                </p>
+
+                <form class="search-form" id="demoSearch">
+
+                    <input
+                            type="text"
+                            id="regNo"
+                            placeholder="Enter registration number"
+                            required>
+
+                    <button type="submit" class="btn btn-primary">
+                        Search Student
+                    </button>
+
+                </form>
+
+                <p id="searchMessage" role="status"
+                   style="margin-top:12px; margin-bottom:0;"></p>
+
+            </div>
+
+        </div>
     </section>
 
-    <section class="card" style="margin-top:22px;">
-        <h2>School Management Overview</h2>
-        <p>This public page demonstrates the modules of the College Management System.</p>
-        <div class="grid-3">
-            <div>
-                <span class="badge">Classes 7–10</span>
-                <p>Class-wise student management.</p>
+
+    <!-- ABOUT -->
+
+    <section class="section" id="about">
+
+        <div class="container">
+
+            <h2 class="section-heading">About Our School</h2>
+
+            <p class="section-description">
+                Our aim is to support students through quality teaching,
+                academic guidance, discipline, and opportunities to
+                develop their knowledge and abilities.
+            </p>
+
+            <div class="card-grid">
+
+                <article class="card">
+                    <div class="card-icon">&#128218;</div>
+                    <h3>Quality Education</h3>
+                    <p>
+                        Encourage learning, understanding, curiosity,
+                        and strong academic foundations.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">&#127919;</div>
+                    <h3>Student Development</h3>
+                    <p>
+                        Support students in developing confidence,
+                        responsibility, and practical skills.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">&#129309;</div>
+                    <h3>Supportive Environment</h3>
+                    <p>
+                        Promote respect, cooperation, discipline,
+                        and positive relationships.
+                    </p>
+                </article>
+
             </div>
-            <div>
-                <span class="badge">Weekly Assessments</span>
-                <p>Class-wise marks management.</p>
+        </div>
+    </section>
+
+
+    <!-- GALLERY -->
+
+    <section class="section gallery-section" id="gallery">
+
+        <div class="container">
+
+            <h2 class="section-heading">Our School Gallery</h2>
+
+            <p class="section-description">
+                Explore learning environments, classrooms,
+                technology, and school life.
+            </p>
+
+            <p class="gallery-note">
+                These are illustrative stock photographs, not verified
+                photographs of BTVP HIGH SCHOOL.
+            </p>
+
+            <div class="gallery-filters">
+
+                <button type="button" class="gallery-filter active"
+                        data-filter="all">All Photos</button>
+
+                <button type="button" class="gallery-filter"
+                        data-filter="campus">Campus</button>
+
+                <button type="button" class="gallery-filter"
+                        data-filter="classroom">Classrooms</button>
+
+                <button type="button" class="gallery-filter"
+                        data-filter="activities">Activities</button>
+
+                <button type="button" class="gallery-filter"
+                        data-filter="teachers">Teachers</button>
+
             </div>
-            <div>
-                <span class="badge">Administration</span>
-                <p>Staff and course management.</p>
+
+            <div class="gallery-grid">
+
+                <article class="gallery-item" data-category="campus">
+                    <img
+                            src="./images/school-background.jpeg"
+                            alt="Illustrative school campus"
+                            loading="lazy">
+
+                    <div class="gallery-caption">School Campus</div>
+                </article>
+
+                <article class="gallery-item" data-category="classroom">
+                    <img
+                            src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=80"
+                            alt="Illustrative classroom"
+                            loading="lazy">
+
+                    <div class="gallery-caption">Classroom Learning</div>
+                </article>
+
+                <article class="gallery-item" data-category="classroom">
+                    <img
+                            src="https://images.pexels.com/photos/10643463/pexels-photo-10643463.jpeg?auto=compress&dpr=1&w=1200"
+                            alt="Students learning in a computer lab"
+                            loading="lazy">
+
+                    <div class="gallery-caption">Computer Laboratory</div>
+                </article>
+
+                <article class="gallery-item" data-category="activities">
+                    <img
+                            src="https://images.pexels.com/photos/5212337/pexels-photo-5212337.jpeg?auto=compress&dpr=1&w=1200"
+                            alt="Teacher interacting with students"
+                            loading="lazy">
+
+                    <div class="gallery-caption">Student Participation</div>
+                </article>
+
+                <article class="gallery-item" data-category="teachers">
+                    <img
+                            src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80"
+                            alt="Illustrative teaching environment"
+                            loading="lazy">
+
+                    <div class="gallery-caption">Teaching Environment</div>
+                </article>
+
+                <article class="gallery-item" data-category="activities">
+                    <img
+                            src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80"
+                            alt="Students studying together"
+                            loading="lazy">
+
+                    <div class="gallery-caption">Learning Together</div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- STAFF -->
+
+    <section class="section light-section" id="staff">
+
+        <div class="container">
+
+            <h2 class="section-heading">Our Staff</h2>
+
+            <p class="section-description">
+                Teachers and staff contribute to student learning,
+                academic guidance, and the smooth functioning of
+                the school.
+            </p>
+
+            <div class="card-grid">
+
+                <article class="card">
+                    <div class="card-icon">&#128104;&#8205;&#127979;</div>
+                    <h3>Dedicated Teachers</h3>
+                    <p>
+                        Helping students understand subjects and
+                        strengthen their academic foundations.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">&#128100;</div>
+                    <h3>Academic Guidance</h3>
+                    <p>
+                        Supporting students in their learning progress
+                        and educational development.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">&#128188;</div>
+                    <h3>School Administration</h3>
+                    <p>
+                        Managing student records, academic activities,
+                        and essential school information.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ACHIEVEMENTS -->
+
+    <section class="section" id="achievements">
+
+        <div class="container">
+
+            <h2 class="section-heading">Our Commitment</h2>
+
+            <p class="section-description">
+                We focus on the essential foundations of a successful
+                educational experience.
+            </p>
+
+            <div class="card-grid">
+
+                <article class="card">
+                    <div class="card-icon">&#127942;</div>
+                    <h3>Academic Progress</h3>
+                    <p>
+                        Encourage continuous improvement in learning
+                        and academic performance.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">&#127793;</div>
+                    <h3>Overall Growth</h3>
+                    <p>
+                        Promote personal development, confidence,
+                        good habits, and responsibility.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">&#11088;</div>
+                    <h3>Future Readiness</h3>
+                    <p>
+                        Inspire students to set goals and prepare
+                        for future educational opportunities.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="section light-section" id="contact">
+
+        <div class="container">
+
+            <h2 class="section-heading">Contact &amp; Information</h2>
+
+            <p class="section-description">
+                For student records, academic information, or
+                administrative assistance, please contact the school.
+            </p>
+
+            <div class="contact-panel">
+
+                <h3>BTVP HIGH SCHOOL</h3>
+
+                <p>
+                    Please contact the school office for verified
+                    address details, office hours, and official
+                    contact information.
+                </p>
+
+                <a href="#home" class="btn btn-primary">
+                    Back to Home
+                </a>
+
             </div>
         </div>
     </section>
 
 </main>
 
-<footer style="text-align:center; padding:20px;">
-    <p>© BTVP HIGH SCHOOL | College Management System</p>
-    <p>Public project demonstration – No student records or login access.</p>
+
+<!-- IMAGE PREVIEW -->
+
+<div class="gallery-modal" id="galleryModal">
+
+    <button type="button" class="gallery-close"
+            id="galleryClose" aria-label="Close">&times;</button>
+
+    <img id="galleryModalImage" src=""
+         alt="Enlarged gallery photograph">
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+    <div class="container footer-inner">
+
+        <p>
+            &copy; <span id="currentYear"></span>
+            BTVP HIGH SCHOOL. All rights reserved.
+        </p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+    </div>
 </footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // Current year
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+
+    // Public demo student search
+
+    document.getElementById("demoSearch").addEventListener(
+        "submit", function(event) {
+
+            event.preventDefault();
+
+            const regNo = document.getElementById("regNo").value.trim();
+
+            if (regNo) {
+                document.getElementById("searchMessage").textContent =
+                    "This is a public demo. Student searches are available " +
+                    "through the local school management application.";
+            }
+        }
+    );
+
+
+    // Gallery filters
+
+    const filters = document.querySelectorAll(".gallery-filter");
+    const items = document.querySelectorAll(".gallery-item");
+
+    filters.forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            filters.forEach(function(filter) {
+                filter.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            const selected = button.dataset.filter;
+
+            items.forEach(function(item) {
+
+                const matches =
+                    selected === "all" ||
+                    item.dataset.category === selected;
+
+                item.classList.toggle("hidden", !matches);
+            });
+
+        });
+
+    });
+
+
+    // Image preview
+
+    const modal = document.getElementById("galleryModal");
+    const modalImage = document.getElementById("galleryModalImage");
+    const closeButton = document.getElementById("galleryClose");
+
+    items.forEach(function(item) {
+
+        const image = item.querySelector("img");
+
+        image.addEventListener("click", function() {
+
+            modalImage.src = this.src;
+            modalImage.alt = this.alt;
+
+            modal.classList.add("show");
+        });
+
+    });
+
+
+    // Close modal
+
+    function closeGalleryModal() {
+        modal.classList.remove("show");
+        modalImage.src = "";
+    }
+
+    closeButton.addEventListener("click", closeGalleryModal);
+
+    modal.addEventListener("click", function(event) {
+        if (event.target === modal) {
+            closeGalleryModal();
+        }
+    });
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            closeGalleryModal();
+        }
+    });
+
+</script>
 
 </body>
 </html>

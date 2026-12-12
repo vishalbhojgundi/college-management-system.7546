@@ -17,6 +17,18 @@
           href="${pageContext.request.contextPath}/css/style.css">
 
     <style>
+    .hero {
+        background:
+            linear-gradient(
+                rgba(10, 35, 70, 0.65),
+                rgba(10, 35, 70, 0.65)
+            ),
+            url("${pageContext.request.contextPath}/images/school-background.jpg");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
         /* ===============================
            SCHOOL PHOTO GALLERY
         =============================== */
