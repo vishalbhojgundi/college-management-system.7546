@@ -1,3 +1,4 @@
+
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
 <%@ page import="com.college.model.Course" %>
@@ -5,7 +6,6 @@
 <%@ page import="java.util.List" %>
 
 <!DOCTYPE html>
-
 <html>
 
 <head>
@@ -25,9 +25,7 @@
 
 </head>
 
-
 <body>
-
 
 <%
     User user =
@@ -48,8 +46,18 @@
 
     List<Course> courses =
         (List<Course>) request.getAttribute("courses");
-%>
 
+    // GET NOTIFICATION MESSAGE
+    String courseMessage =
+        (String) session.getAttribute("courseMessage");
+
+    String courseMessageType =
+        (String) session.getAttribute("courseMessageType");
+
+    // REMOVE MESSAGE AFTER READING
+    session.removeAttribute("courseMessage");
+    session.removeAttribute("courseMessageType");
+%>
 
 <header>
 
@@ -69,9 +77,7 @@
 
 </header>
 
-
 <main class="container">
-
 
     <div class="dashboard-heading">
 
@@ -87,6 +93,17 @@
 
     </div>
 
+    <!-- NOTIFICATION MESSAGE -->
+
+    <% if (courseMessage != null) { %>
+
+        <div class="alert alert-<%= courseMessageType %>">
+            <strong>
+                <%= courseMessage %>
+            </strong>
+        </div>
+
+    <% } %>
 
     <!-- ADD COURSE -->
 
@@ -100,7 +117,6 @@
             <input type="hidden"
                    name="action"
                    value="add">
-
 
             <div class="form-grid">
 
@@ -118,7 +134,6 @@
 
                 </div>
 
-
                 <div>
 
                     <label>
@@ -135,9 +150,7 @@
 
             </div>
 
-
-            <button type="submit"
-                    class="btn">
+            <button type="submit" class="btn">
 
                 ➕ Add Course
 
@@ -146,7 +159,6 @@
         </form>
 
     </div>
-
 
     <!-- COURSE LIST -->
 
@@ -158,7 +170,6 @@
             Available courses in the School.
         </p>
 
-
         <div class="table-wrapper">
 
             <table>
@@ -168,27 +179,22 @@
                     <tr>
 
                         <th>Course ID</th>
-
                         <th>Course Name</th>
-
                         <th>Action</th>
 
                     </tr>
 
                 </thead>
 
-
                 <tbody>
 
                 <%
-                    if (courses == null ||
-                        courses.isEmpty()) {
+                    if (courses == null || courses.isEmpty()) {
                 %>
 
                     <tr>
 
-                        <td colspan="3"
-                            style="text-align:center;">
+                        <td colspan="3" style="text-align:center;">
 
                             No courses found.
 
@@ -205,11 +211,9 @@
                     <tr>
 
                         <td>
-
                             <strong>
                                 <%= c.getCourseId() %>
                             </strong>
-
                         </td>
 
                         <td>
@@ -244,10 +248,7 @@
 
     </div>
 
-
 </main>
 
-
 </body>
-
 </html>

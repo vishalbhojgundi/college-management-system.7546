@@ -494,9 +494,11 @@
             }
         }
     </style>
+
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/app-shell.css">
 </head>
 
-<body>
+<body class="app-shell">
 
 <%
     User user = (session != null)
@@ -580,7 +582,7 @@
 %>
 
 <header>
-    <h1>🎓 BTVP HIGH SCHOOL</h1>
+    <h1>BTVP HIGH SCHOOL</h1>
 
     <nav>
         <a href="${pageContext.request.contextPath}/<%= "ADMIN".equals(user.getRole()) ? "admin" : "staff" %>/dashboard.jsp">
@@ -1011,5 +1013,7 @@
 })();
 </script>
 
+
+<%@ include file="/WEB-INF/jspf/app-footer.jspf" %>
 </body>
 </html>

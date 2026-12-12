@@ -1,0 +1,13 @@
+<footer class="app-footer no-print">
+    <div class="app-footer-inner">
+        <div>
+            <strong>BTVP HIGH SCHOOL</strong>
+            <span>Student &amp; Academic Management System</span>
+        </div>
+        <div class="app-footer-meta">
+            <span>Classes 7–10</span>
+            <span class="footer-dot">•</span>
+            <span>Academic Records Portal</span>
+        </div>
+    </div>
+</footer>

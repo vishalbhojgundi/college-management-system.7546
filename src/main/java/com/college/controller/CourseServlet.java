@@ -1,3 +1,4 @@
+
 package com.college.controller;
 
 import com.college.dao.CourseDAO;
@@ -28,9 +29,6 @@ public class CourseServlet extends HttpServlet {
 
     private final CourseDAO courseDAO = new CourseDAO();
 
-    /**
-     * Check whether the logged-in user is ADMIN or STAFF.
-     */
     private boolean isAuthorized(HttpServletRequest req) {
 
         HttpSession session = req.getSession(false);
@@ -44,20 +42,23 @@ public class CourseServlet extends HttpServlet {
         return "ADMIN".equals(role) || "STAFF".equals(role);
     }
 
-    /**
-     * GET requests:
-     *
-     * /course
-     *              -> Show all courses
-     *
-     * /course?action=delete&courseId=...
-     *              -> Delete course
-     */
+    // Store notification messages
+    private void setMessage(HttpServletRequest req,
+                            String message,
+                            String type) {
+
+        HttpSession session = req.getSession();
+
+        session.setAttribute("courseMessage", message);
+        session.setAttribute("courseMessageType", type);
+    }
+
+    // GET REQUEST
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+    protected void doGet(HttpServletRequest req,
+                         HttpServletResponse resp)
             throws ServletException, IOException {
 
-        // Check login and role
         if (!isAuthorized(req)) {
             resp.sendRedirect(req.getContextPath() + "/login.jsp");
             return;
@@ -65,105 +66,133 @@ public class CourseServlet extends HttpServlet {
 
         String action = req.getParameter("action");
 
-        /*
-         * DELETE COURSE
-         */
+        // DELETE COURSE
         if ("delete".equals(action)) {
 
             String courseId = req.getParameter("courseId");
 
             if (courseId != null && !courseId.trim().isEmpty()) {
 
-                courseDAO.deleteCourse(courseId);
+                boolean deleted = courseDAO.deleteCourse(courseId);
+
+                if (deleted) {
+                    setMessage(req, "Course deleted successfully!", "success");
+                } else {
+                    setMessage(req, "Unable to delete course.", "danger");
+                }
             }
 
-            /*
-             * IMPORTANT:
-             *
-             * Do NOT redirect directly to:
-             *
-             * /admin/courses.jsp
-             *
-             * Redirect to /course so that the servlet
-             * loads the courses again.
-             */
             resp.sendRedirect(req.getContextPath() + "/course");
             return;
         }
 
-        /*
-         * LOAD ALL COURSES
-         */
-        req.setAttribute(
-                "courses",
-                courseDAO.getAllCourses()
-        );
+        // LOAD ALL COURSES
+        req.setAttribute("courses", courseDAO.getAllCourses());
 
-        /*
-         * Forward to JSP only after courses
-         * have been loaded.
-         */
-        req.getRequestDispatcher(
-                "/admin/courses.jsp"
-        ).forward(req, resp);
+        req.getRequestDispatcher("/admin/courses.jsp")
+                .forward(req, resp);
     }
 
-    /**
-     * POST requests:
-     *
-     * action=add
-     *      -> Add course
-     *
-     * action=update
-     *      -> Update course
-     */
+    // POST REQUEST
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+    protected void doPost(HttpServletRequest req,
+                          HttpServletResponse resp)
             throws ServletException, IOException {
 
-        // Check login and role
         if (!isAuthorized(req)) {
             resp.sendRedirect(req.getContextPath() + "/login.jsp");
             return;
         }
 
-        /*
-         * Get action from form.
-         */
         String action = req.getParameter("action");
 
-        /*
-         * Create Course object.
-         */
-        Course course = new Course();
-
-        course.setCourseId(
-                req.getParameter("courseId")
-        );
-
-        course.setCourseName(
-                req.getParameter("courseName")
-        );
-
-        /*
-         * ADD COURSE
-         */
+        // ADD COURSE
         if ("add".equals(action)) {
 
-            courseDAO.addCourse(course);
+            String courseId = req.getParameter("courseId");
+            String courseName = req.getParameter("courseName");
+
+            if (courseId == null || courseName == null ||
+                    courseId.trim().isEmpty() ||
+                    courseName.trim().isEmpty()) {
+
+                setMessage(req,
+                        "Please enter Course ID and Course Name.",
+                        "danger");
+
+            } else {
+
+                courseId = courseId.trim();
+                courseName = courseName.trim();
+
+                // Check duplicate Course ID
+                if (courseDAO.courseExists(courseId)) {
+
+                    setMessage(req,
+                            "Course ID " + courseId + " already exists!",
+                            "danger");
+
+                } else {
+
+                    Course course = new Course(courseId, courseName);
+
+                    boolean added = courseDAO.addCourse(course);
+
+                    if (added) {
+
+                        setMessage(req,
+                                "Course added successfully!",
+                                "success");
+
+                    } else {
+
+                        setMessage(req,
+                                "Unable to add course. Please try again.",
+                                "danger");
+                    }
+                }
+            }
         }
 
-        /*
-         * UPDATE COURSE
-         */
+        // UPDATE COURSE
         else if ("update".equals(action)) {
 
-            courseDAO.updateCourse(course);
+            String courseId = req.getParameter("courseId");
+            String courseName = req.getParameter("courseName");
+
+            if (courseId == null || courseName == null ||
+                    courseId.trim().isEmpty() ||
+                    courseName.trim().isEmpty()) {
+
+                setMessage(req,
+                        "Please enter valid course details.",
+                        "danger");
+
+            } else {
+
+                Course course = new Course(
+                        courseId.trim(),
+                        courseName.trim()
+                );
+
+                boolean updated = courseDAO.updateCourse(course);
+
+                if (updated) {
+
+                    setMessage(req,
+                            "Course updated successfully!",
+                            "success");
+
+                } else {
+
+                    setMessage(req,
+                            "Unable to update course.",
+                            "danger");
+                }
+            }
         }
 
-        /*
-         * Invalid action
-         */
+        // INVALID ACTION
         else {
 
             resp.sendError(
@@ -174,19 +203,7 @@ public class CourseServlet extends HttpServlet {
             return;
         }
 
-        /*
-         * IMPORTANT:
-         *
-         * Redirect to /course.
-         *
-         * The servlet will:
-         *
-         * 1. Get all courses
-         * 2. Put them into request
-         * 3. Forward to courses.jsp
-         */
-        resp.sendRedirect(
-                req.getContextPath() + "/course"
-        );
+        // REDIRECT TO COURSE PAGE
+        resp.sendRedirect(req.getContextPath() + "/course");
     }
 }

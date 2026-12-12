@@ -1,3 +1,4 @@
+
 package com.college.dao;
 
 import com.college.model.Course;
@@ -18,12 +19,41 @@ public class CourseDAO {
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                list.add(new Course(rs.getString("course_id"), rs.getString("course_name")));
+                list.add(new Course(
+                        rs.getString("course_id"),
+                        rs.getString("course_name")
+                ));
             }
+
         } catch (SQLException e) {
             e.printStackTrace();
         }
+
         return list;
+    }
+
+    // CHECK WHETHER COURSE ID ALREADY EXISTS
+    public boolean courseExists(String courseId) {
+
+        String sql = "SELECT COUNT(*) FROM course WHERE course_id = ?";
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, courseId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false;
     }
 
     public boolean addCourse(Course c) {
@@ -34,7 +64,9 @@ public class CourseDAO {
 
             ps.setString(1, c.getCourseId());
             ps.setString(2, c.getCourseName());
+
             return ps.executeUpdate() > 0;
+
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
@@ -49,7 +81,9 @@ public class CourseDAO {
 
             ps.setString(1, c.getCourseName());
             ps.setString(2, c.getCourseId());
+
             return ps.executeUpdate() > 0;
+
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
@@ -63,7 +97,9 @@ public class CourseDAO {
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, courseId);
+
             return ps.executeUpdate() > 0;
+
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
