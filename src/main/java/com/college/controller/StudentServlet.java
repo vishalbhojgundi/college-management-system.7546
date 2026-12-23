@@ -219,14 +219,15 @@ public class StudentServlet extends HttpServlet {
                     studentDAO.deleteStudent(regNo.trim());
 
             if (!deleted) {
-                resp.sendError(
-                        HttpServletResponse.SC_NOT_FOUND,
-                        "Student was not deleted. The record may not exist."
+                resp.sendRedirect(
+                        req.getContextPath() + "/student?status=deleteFailed"
                 );
                 return;
             }
 
-            resp.sendRedirect(req.getContextPath() + "/student");
+            resp.sendRedirect(
+                    req.getContextPath() + "/student?status=deleted"
+            );
             return;
         }
 
@@ -242,13 +243,84 @@ public class StudentServlet extends HttpServlet {
         student.setPincode(parseIntSafe(req.getParameter("pincode")));
         student.setState(req.getParameter("state"));
 
+        // Validate required fields on the server as well as in the form.
+        String regNo = req.getParameter("regNo");
+        String name = req.getParameter("name");
+        String courseId = req.getParameter("courseId");
+        String gender = req.getParameter("gender");
+        String village = req.getParameter("villege");
+        String state = req.getParameter("state");
+        String classValue = req.getParameter("classNo");
+        String pincodeValue = req.getParameter("pincode");
+
+        if (isBlank(regNo) || isBlank(name) || isBlank(courseId)
+                || isBlank(gender) || isBlank(village) || isBlank(state)
+                || isBlank(classValue) || isBlank(pincodeValue)) {
+            resp.sendRedirect(
+                    req.getContextPath() + "/student?status=invalid"
+            );
+            return;
+        }
+
+        int classNo;
+        int pincode;
+
+        try {
+            classNo = Integer.parseInt(classValue.trim());
+            pincode = Integer.parseInt(pincodeValue.trim());
+        } catch (NumberFormatException e) {
+            resp.sendRedirect(
+                    req.getContextPath() + "/student?status=invalid"
+            );
+            return;
+        }
+
+        if (classNo < 7 || classNo > 10
+                || pincodeValue.trim().length() != 6
+                || pincode < 100000 || pincode > 999999) {
+            resp.sendRedirect(
+                    req.getContextPath() + "/student?status=invalid"
+            );
+            return;
+        }
+
+        student.setRegNo(regNo.trim());
+        student.setName(name.trim());
+        student.setClassNo(classNo);
+        student.setCourseId(courseId.trim());
+        student.setGender(gender.trim());
+        student.setVillege(village.trim());
+        student.setPincode(pincode);
+        student.setState(state.trim());
+
         if ("add".equals(action)) {
 
+            // Check registration number before attempting insertion.
+            Student existingStudent =
+                    studentDAO.getStudentByRegNo(regNo.trim());
+
+            if (existingStudent != null) {
+                resp.sendRedirect(
+                        req.getContextPath() + "/student?status=duplicate"
+                );
+                return;
+            }
+
             studentDAO.addStudent(student);
+
+            resp.sendRedirect(
+                    req.getContextPath() + "/student?status=added"
+            );
+            return;
 
         } else if ("update".equals(action)) {
 
             studentDAO.updateStudent(student);
+
+            resp.sendRedirect(
+                    req.getContextPath() + "/student?status=updated"
+            );
+            return;
 
         } else {
 
@@ -258,9 +330,10 @@ public class StudentServlet extends HttpServlet {
             );
             return;
         }
+    }
 
-        // Reload the student list after adding or updating.
-        resp.sendRedirect(req.getContextPath() + "/student");
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 
     // Safely convert form values to integers.

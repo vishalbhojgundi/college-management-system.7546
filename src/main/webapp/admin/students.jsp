@@ -568,6 +568,26 @@
                 font-size: 10px;
             }
         }
+
+        /* Student management notifications */
+        .student-notification {
+            display: flex; align-items: flex-start; justify-content: space-between;
+            gap: 14px; margin: 0 0 22px; padding: 16px 18px;
+            border: 1px solid transparent; border-radius: 11px;
+            box-shadow: 0 4px 14px rgba(15, 35, 70, 0.05);
+            transition: opacity .25s ease, transform .25s ease;
+        }
+        .student-notification-success { color: #17633a; background: #effaf3; border-color: #b9e7c9; }
+        .student-notification-error { color: #9f2525; background: #fff1f1; border-color: #f2c2c2; }
+        .student-notification-warning { color: #80530b; background: #fff8e8; border-color: #f1dda9; }
+        .student-notification strong { display: block; margin-bottom: 3px; font-size: 14px; }
+        .student-notification p { margin: 0; font-size: 13px; }
+        .student-notification-close {
+            flex: 0 0 auto; border: 0; padding: 0 3px; background: transparent;
+            color: inherit; font-size: 21px; line-height: 1; cursor: pointer;
+        }
+        .student-notification.is-hiding { opacity: 0; transform: translateY(-6px); }
+
     </style>
 </head>
 
@@ -613,6 +633,34 @@
     if (csrfToken == null) {
         csrfToken = "";
     }
+
+    String notificationStatus = request.getParameter("status");
+    String notificationTitle = null;
+    String notificationMessage = null;
+    String notificationClass = "student-notification-success";
+
+    if ("added".equals(notificationStatus)) {
+        notificationTitle = "Success!";
+        notificationMessage = "Student added successfully!";
+    } else if ("duplicate".equals(notificationStatus)) {
+        notificationTitle = "Duplicate Registration Number";
+        notificationMessage = "Registration number already exists!";
+        notificationClass = "student-notification-error";
+    } else if ("deleted".equals(notificationStatus)) {
+        notificationTitle = "Success!";
+        notificationMessage = "Student deleted successfully!";
+    } else if ("deleteFailed".equals(notificationStatus)) {
+        notificationTitle = "Delete Failed";
+        notificationMessage = "Student could not be deleted. The record may no longer exist.";
+        notificationClass = "student-notification-error";
+    } else if ("invalid".equals(notificationStatus)) {
+        notificationTitle = "Invalid Details";
+        notificationMessage = "Please check the entered details.";
+        notificationClass = "student-notification-warning";
+    } else if ("updated".equals(notificationStatus)) {
+        notificationTitle = "Success!";
+        notificationMessage = "Student details updated successfully!";
+    }
 %>
 
 <%@ include file="/WEB-INF/jspf/app-header.jspf" %>
@@ -628,6 +676,20 @@
 
         <span class="role-badge">● <%= roleLabel %> ACCESS</span>
     </section>
+
+    <% if (notificationMessage != null) { %>
+        <div id="studentNotification"
+             class="student-notification <%= notificationClass %>"
+             role="status" aria-live="polite">
+            <div>
+                <strong><%= notificationTitle %></strong>
+                <p><%= notificationMessage %></p>
+            </div>
+            <button type="button" class="student-notification-close"
+                    aria-label="Close notification"
+                    onclick="dismissStudentNotification()">×</button>
+        </div>
+    <% } %>
 
     <!-- SUMMARY CARDS -->
     <section class="student-summary-grid">
@@ -987,6 +1049,24 @@
 
     </section>
 </main>
+
+
+<script>
+    function dismissStudentNotification() {
+        const notification = document.getElementById("studentNotification");
+        if (!notification) return;
+        notification.classList.add("is-hiding");
+        window.setTimeout(function () {
+            notification.remove();
+        }, 250);
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+        if (document.getElementById("studentNotification")) {
+            window.setTimeout(dismissStudentNotification, 5000);
+        }
+    });
+</script>
 
 <%@ include file="/WEB-INF/jspf/app-footer.jspf" %>
 
