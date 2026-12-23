@@ -14,10 +14,9 @@
     <title>Student Management | BTVP HIGH SCHOOL</title>
 
     <link rel="stylesheet"
-          href="${pageContext.request.contextPath}/css/app-shell.css">
-    <link rel="stylesheet"
-    <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/admin-ui.css">
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/app-shell.css">
     <script src="${pageContext.request.contextPath}/js/script.js" defer></script>
 
     <style>
@@ -616,33 +615,7 @@
     }
 %>
 
-<header>
-    <h1>🎓 BTVP HIGH SCHOOL</h1>
-
-    <nav aria-label="Main navigation">
-        <a href="${pageContext.request.contextPath}/<%= dashboardPath %>/dashboard.jsp">
-            Dashboard
-        </a>
-
-        <a href="${pageContext.request.contextPath}/student">
-            Students
-        </a>
-
-        <a href="${pageContext.request.contextPath}/weeklytest">
-            Weekly Tests
-        </a>
-
-        <% if ("ADMIN".equals(user.getRole())) { %>
-            <a href="${pageContext.request.contextPath}/staff-management">
-                Staff
-            </a>
-        <% } %>
-
-        <a href="${pageContext.request.contextPath}/logout">
-            Logout
-        </a>
-    </nav>
-</header>
+<%@ include file="/WEB-INF/jspf/app-header.jspf" %>
 
 <main class="container students-page">
 
@@ -1014,6 +987,8 @@
 
     </section>
 </main>
+
+<%@ include file="/WEB-INF/jspf/app-footer.jspf" %>
 
 </body>
 </html>

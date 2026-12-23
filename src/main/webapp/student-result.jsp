@@ -14,6 +14,10 @@
 
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/style.css">
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/admin-ui.css">
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/app-shell.css">
 
     <style>
         * {
@@ -449,7 +453,22 @@
     </style>
 </head>
 
-<body>
+<body class="app-shell">
+
+<header class="app-header">
+    <a class="app-brand"
+       href="${pageContext.request.contextPath}/index.jsp">
+        <span class="brand-logo">B</span>
+        <span>BTVP HIGH SCHOOL</span>
+    </a>
+
+    <nav class="app-navigation" aria-label="Main navigation">
+        <a href="${pageContext.request.contextPath}/index.jsp">Home</a>
+        <a href="${pageContext.request.contextPath}/index.jsp#student-search">Search Student</a>
+        <a href="${pageContext.request.contextPath}/login.jsp">Admin / Staff Login</a>
+    </nav>
+</header>
+
 
 <%
     Student student =
@@ -712,9 +731,7 @@
 
 </main>
 
-<footer class="report-footer no-print">
-    © 2026 BTVP HIGH SCHOOL. All Rights Reserved.
-</footer>
+<%@ include file="/WEB-INF/jspf/app-footer.jspf" %>
 
 </body>
 </html>

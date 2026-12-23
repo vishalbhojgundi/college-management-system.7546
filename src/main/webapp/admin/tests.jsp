@@ -582,23 +582,7 @@
     int recordCount = tests == null ? 0 : tests.size();
 %>
 
-<header>
-    <h1>BTVP HIGH SCHOOL</h1>
-
-    <nav>
-        <a href="${pageContext.request.contextPath}/<%= "ADMIN".equals(user.getRole()) ? "admin" : "staff" %>/dashboard.jsp">
-            Dashboard
-        </a>
-        <a href="${pageContext.request.contextPath}/student">Students</a>
-        <a href="${pageContext.request.contextPath}/course">Courses</a>
-
-        <% if ("ADMIN".equals(user.getRole())) { %>
-            <a href="${pageContext.request.contextPath}/staff-management">Staff</a>
-        <% } %>
-
-        <a href="${pageContext.request.contextPath}/logout">Logout</a>
-    </nav>
-</header>
+<%@ include file="/WEB-INF/jspf/app-header.jspf" %>
 
 <main class="weekly-page">
 
