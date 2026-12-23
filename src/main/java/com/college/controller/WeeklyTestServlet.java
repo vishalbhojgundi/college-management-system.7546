@@ -135,7 +135,7 @@ public class WeeklyTestServlet extends HttpServlet {
 
         req.setAttribute("status", req.getParameter("status"));
 
-        req.getRequestDispatcher("/admin/tests.jsp")
+        req.getRequestDispatcher("/admin/weekly-test-management.jsp")
                 .forward(req, resp);
     }
 
