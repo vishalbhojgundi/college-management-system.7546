@@ -366,3 +366,180 @@ body.app-shell .footer-dot {
         margin: 0 !important;
     }
 }
+
+/* =====================================================
+   BATCH 2 - HORIZONTAL NAVIGATION OVERRIDES
+   ===================================================== */
+
+body.app-shell {
+    --shell-header-height: 64px;
+    --shell-sidebar-width: 0px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+
+body.app-shell header.app-header,
+body.app-shell > header {
+    position: sticky !important;
+    top: 0;
+    inset: auto;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    width: 100%;
+    height: auto;
+    min-height: 64px;
+    padding: 10px 4%;
+    background: linear-gradient(115deg, #102947, #17365d);
+    color: white;
+    box-shadow: 0 3px 14px rgba(16,41,71,.14);
+}
+
+body.app-shell header h1 {
+    margin: 0;
+    color: white;
+    font-size: 17px;
+}
+
+body.app-shell .app-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.app-shell .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 9px;
+    background: rgba(255,255,255,.12);
+    color: white;
+    font-weight: 900;
+}
+
+/* Horizontal navigation */
+
+body.app-shell header nav,
+body.app-shell header .app-navigation {
+    position: static !important;
+    inset: auto !important;
+    display: flex !important;
+    flex: 1 1 auto;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 5px;
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+body.app-shell header nav::before {
+    display: none !important;
+    content: none !important;
+}
+
+body.app-shell header nav a,
+body.app-shell header .app-navigation a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: #edf4ff;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.app-shell header nav a:hover,
+body.app-shell header .app-navigation a:hover {
+    border-color: rgba(255,255,255,.15);
+    background: rgba(255,255,255,.14);
+    color: white;
+}
+
+body.app-shell header nav a[href*="logout"],
+body.app-shell header .app-navigation .nav-logout {
+    margin: 0 !important;
+    color: #ffe1e1;
+}
+
+/* Main content */
+
+body.app-shell > main,
+body.app-shell main.container,
+body.app-shell .dashboard-container,
+body.app-shell .weekly-page {
+    flex: 1 0 auto;
+    width: min(1220px, calc(100% - 40px)) !important;
+    max-width: 1220px !important;
+    margin: 28px auto 36px !important;
+}
+
+/* Footer */
+
+body.app-shell .app-footer {
+    flex: 0 0 auto;
+    width: 100%;
+    margin: auto 0 0 !important;
+    padding: 18px 4%;
+    border-top: 1px solid #e0e7f1;
+    background: white;
+    color: #718198;
+}
+
+body.app-shell .app-footer-inner {
+    width: 100%;
+    max-width: 1220px;
+    margin: 0 auto;
+}
+
+/* Responsive */
+
+@media (max-width: 760px) {
+    body.app-shell > header {
+        align-items: flex-start;
+        padding: 12px 16px;
+    }
+
+    body.app-shell header nav,
+    body.app-shell header .app-navigation {
+        justify-content: flex-start;
+        width: 100% !important;
+    }
+
+    body.app-shell > main,
+    body.app-shell main.container,
+    body.app-shell .dashboard-container,
+    body.app-shell .weekly-page {
+        width: calc(100% - 24px) !important;
+        margin: 20px auto 25px !important;
+    }
+}
