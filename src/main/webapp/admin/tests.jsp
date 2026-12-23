@@ -341,6 +341,11 @@
                                 onclick="return confirm('Save marks for Class <%= selectedClassNo %>?');">
                             Save All Marks
                         </button>
+                        <a href="<%= request.getContextPath() %>/weeklytest"
+                           class="btn btn-secondary"
+                           onclick="return confirm('Are you sure you want to cancel this weekly test entry? All unsaved marks will be lost.');">
+                            Cancel
+                        </a>
 
                     </div>
 
