@@ -14,7 +14,8 @@
     <title>Student Management | BTVP HIGH SCHOOL</title>
 
     <link rel="stylesheet"
-          href="${pageContext.request.contextPath}/css/style.css">
+          href="${pageContext.request.contextPath}/css/app-shell.css">
+    <link rel="stylesheet"
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/admin-ui.css">
     <script src="${pageContext.request.contextPath}/js/script.js" defer></script>
@@ -571,7 +572,7 @@
     </style>
 </head>
 
-<body>
+<body class="app-shell">
 
 <%
     User user = (session != null)

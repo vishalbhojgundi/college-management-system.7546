@@ -1,333 +1,368 @@
-/* =========================================================
-   BTVP HIGH SCHOOL — SHARED APPLICATION SHELL
-   Consistent header, sidebar navigation, content and footer.
-   Scoped to authenticated application pages only.
-   ========================================================= */
 
-body.app-shell {
-    --shell-navy: #16365d;
-    --shell-navy-deep: #102947;
-    --shell-blue: #2868d7;
-    --shell-blue-soft: #edf4ff;
-    --shell-page: #f3f6fb;
-    --shell-text: #26364b;
-    --shell-muted: #718198;
-    --shell-border: #e0e7f1;
-    --shell-sidebar-width: 246px;
-    --shell-header-height: 74px;
-    margin: 0;
-    min-height: 100vh;
-    background: var(--shell-page);
-    color: var(--shell-text);
-    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+/* =====================================================
+   BTVP HIGH SCHOOL
+   COMMON CSS - ALL APPLICATION MODULES
+   ===================================================== */
+
+:root {
+    --primary: #17365d;
+    --primary-dark: #102947;
+    --blue: #2868d7;
+    --blue-hover: #1e54b5;
+    --page-bg: #f3f6fb;
+    --white: #ffffff;
+    --text: #26364b;
+    --muted: #718198;
+    --border: #e0e7f1;
+    --shadow: 0 7px 24px rgba(22,54,93,.07);
 }
 
-body.app-shell * { box-sizing: border-box; }
-body.app-shell header {
-    position: fixed;
-    inset: 0 0 auto 0;
+body.app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--page-bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+body.app-shell *,
+body.app-shell *::before,
+body.app-shell *::after {
+    box-sizing: border-box;
+}
+
+/* ================= HEADER ================= */
+
+body.app-shell > header {
+    position: sticky;
+    top: 0;
     z-index: 1000;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    gap: 18px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 20px;
     width: 100%;
-    height: var(--shell-header-height);
-    min-height: var(--shell-header-height);
-    padding: 0 28px;
-    background: linear-gradient(115deg, var(--shell-navy-deep), var(--shell-navy));
-    color: #fff;
-    border-bottom: 1px solid rgba(255,255,255,.09);
-    box-shadow: 0 5px 20px rgba(16,41,71,.14);
+    min-height: 58px;
+    padding: 9px 4%;
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 3px 14px rgba(16,41,71,.14);
 }
 
-body.app-shell header h1 {
+body.app-shell > header h1 {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
     margin: 0;
-    min-width: 0;
-    color: #fff;
-    font-size: 19px;
+    color: white;
+    font-size: 17px;
     font-weight: 800;
-    letter-spacing: .2px;
     white-space: nowrap;
 }
 
-body.app-shell header h1::before {
+body.app-shell > header h1::before {
     content: "B";
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
-    flex: 0 0 38px;
-    border: 1px solid rgba(255,255,255,.28);
-    border-radius: 11px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 9px;
     background: rgba(255,255,255,.12);
-    color: #fff;
-    font-size: 20px;
+    color: white;
+    font-size: 18px;
     font-weight: 900;
 }
 
-/* Sidebar is built from each page's existing navigation links. */
-body.app-shell header nav {
-    position: fixed;
-    inset: var(--shell-header-height) auto 0 0;
-    z-index: 990;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-    width: var(--shell-sidebar-width);
-    padding: 25px 15px;
-    overflow-y: auto;
-    background: #fff;
-    border-right: 1px solid var(--shell-border);
-    box-shadow: 4px 0 18px rgba(28,49,79,.025);
-}
+/* ================= NAVIGATION ================= */
 
-body.app-shell header nav::before {
-    content: "SCHOOL WORKSPACE";
-    display: block;
-    padding: 0 12px 12px;
-    color: #91a0b5;
-    font-size: 10px;
-    font-weight: 850;
-    letter-spacing: 1.3px;
-}
-
-body.app-shell header nav a {
+body.app-shell > header nav {
+    position: static;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    min-height: 45px;
-    padding: 11px 13px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    color: #4a5d76;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: background .18s ease, color .18s ease, border-color .18s ease;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+    gap: 5px;
+    width: auto;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
-body.app-shell header nav a:hover,
-body.app-shell header nav a:focus-visible {
-    border-color: #dce8fc;
-    background: var(--shell-blue-soft);
-    color: var(--shell-blue);
+body.app-shell > header nav::before {
+    display: none;
+    content: none;
+}
+
+body.app-shell > header nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 35px;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: #edf4ff;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+body.app-shell > header nav a:hover,
+body.app-shell > header nav a:focus-visible {
+    border-color: rgba(255,255,255,.15);
+    background: rgba(255,255,255,.14);
+    color: white;
     outline: none;
 }
 
-body.app-shell header nav a[href*="logout"] {
-    margin-top: auto;
-    color: #c03939;
-}
-body.app-shell header nav a[href*="logout"]:hover {
-    border-color: #f4d6d6;
-    background: #fff1f1;
-    color: #a92323;
+body.app-shell > header nav a[href*="logout"] {
+    color: #ffe1e1;
 }
 
-/* Push all main content into the workspace to the right of the sidebar. */
+/* ================= MAIN CONTENT ================= */
+
 body.app-shell > main,
 body.app-shell > .container,
 body.app-shell > .dashboard-container,
 body.app-shell > .weekly-page {
-    width: auto;
-    max-width: none;
-    margin: calc(var(--shell-header-height) + 30px) 34px 36px calc(var(--shell-sidebar-width) + 34px);
-}
-
-body.app-shell main.container,
-body.app-shell > .container {
-    width: auto;
-    max-width: none;
-    margin-left: calc(var(--shell-sidebar-width) + 34px);
-    margin-right: 34px;
-}
-
-body.app-shell .dashboard-container,
-body.app-shell .weekly-page {
-    width: auto;
-    max-width: none;
-    margin-left: calc(var(--shell-sidebar-width) + 34px);
-    margin-right: 34px;
+    flex: 1 0 auto;
+    width: min(1220px, calc(100% - 40px));
+    max-width: 1220px;
+    margin: 28px auto 36px;
 }
 
 body.app-shell .dashboard-heading,
 body.app-shell .page-header,
 body.app-shell .weekly-page-header {
-    margin-bottom: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
 }
 
 body.app-shell .dashboard-heading h2,
 body.app-shell .page-header h2,
 body.app-shell .weekly-page-header h2 {
-    color: var(--shell-navy);
-    font-size: clamp(25px, 2vw, 32px);
-    font-weight: 850;
-    letter-spacing: -.45px;
-    line-height: 1.3;
+    margin-top: 0;
+    color: var(--primary);
+    font-size: clamp(22px, 2vw, 29px);
+    font-weight: 800;
 }
 
 body.app-shell .dashboard-heading p,
 body.app-shell .page-header p,
 body.app-shell .weekly-page-header p {
-    color: var(--shell-muted);
-    font-size: 14px;
+    color: var(--muted);
 }
 
-/* Shared cards, content sections and dashboard articles. */
+/* ================= CARDS ================= */
+
 body.app-shell .card,
 body.app-shell .action-card,
 body.app-shell .weekly-card,
+body.app-shell .content-panel,
 body.app-shell article.card {
-    border: 1px solid var(--shell-border);
-    border-radius: 15px;
-    background: #fff;
-    box-shadow: 0 7px 24px rgba(22,54,93,.045);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: var(--shadow);
 }
 
 body.app-shell .action-card {
-    padding: 25px;
-    transition: transform .18s ease, box-shadow .18s ease;
+    padding: 22px;
+    transition: transform .2s ease, box-shadow .2s ease;
 }
+
 body.app-shell .action-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(22,54,93,.09);
+    box-shadow: 0 12px 28px rgba(22,54,93,.11);
 }
+
 body.app-shell .action-card h3,
 body.app-shell .card h2,
 body.app-shell .weekly-card-title {
-    color: var(--shell-navy);
+    color: var(--primary);
 }
 
+/* ================= BUTTONS ================= */
+
 body.app-shell .btn,
-body.app-shell button.btn {
-    border-radius: 9px;
-    font-weight: 750;
+body.app-shell button.btn,
+body.app-shell input[type="submit"] {
+    border: none;
+    border-radius: 7px;
+    background: var(--blue);
+    color: white;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease;
 }
+
+body.app-shell .btn:hover,
+body.app-shell button.btn:hover,
+body.app-shell input[type="submit"]:hover {
+    background: var(--blue-hover);
+    color: white;
+}
+
+/* ================= FORMS ================= */
 
 body.app-shell input,
 body.app-shell select,
 body.app-shell textarea {
-    border-radius: 9px;
+    font-family: inherit;
+    border-radius: 7px;
 }
 
-/* Consistent footer. */
-body.app-shell .app-footer {
-    margin: 30px 34px 0 calc(var(--shell-sidebar-width) + 34px);
-    padding: 22px 0 25px;
-    border-top: 1px solid var(--shell-border);
-    background: transparent;
-    color: var(--shell-muted);
+body.app-shell input:focus,
+body.app-shell select:focus,
+body.app-shell textarea:focus {
+    border-color: var(--blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(40,104,215,.10);
 }
+
+/* ================= TABLES ================= */
+
+body.app-shell .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+body.app-shell table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+body.app-shell table th {
+    background: #edf3fb;
+    color: var(--primary);
+    font-weight: 750;
+}
+
+body.app-shell table th,
+body.app-shell table td {
+    padding: 11px 13px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+body.app-shell table tbody tr:hover {
+    background: #f8faff;
+}
+
+/* ================= FOOTER ================= */
+
+body.app-shell .app-footer {
+    flex: 0 0 auto;
+    width: 100%;
+    margin-top: auto;
+    padding: 17px 4%;
+    border-top: 1px solid var(--border);
+    background: white;
+    color: var(--muted);
+}
+
 body.app-shell .app-footer-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 12px 22px;
+    gap: 10px 20px;
+    max-width: 1220px;
+    margin: auto;
 }
+
 body.app-shell .app-footer-inner > div:first-child {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
 }
+
 body.app-shell .app-footer-inner strong {
-    color: var(--shell-navy);
+    color: var(--primary);
     font-size: 12px;
-    letter-spacing: .5px;
+    letter-spacing: .4px;
 }
+
 body.app-shell .app-footer-inner span {
     font-size: 11px;
 }
+
 body.app-shell .app-footer-meta {
     display: flex;
     align-items: center;
     gap: 9px;
 }
-body.app-shell .footer-dot { color: #b5c0cf; }
 
-/* Keep print reports printable without the app navigation. */
-@media print {
-    body.app-shell header,
-    body.app-shell .app-footer { display: none !important; }
+body.app-shell .footer-dot {
+    color: #aab6c5;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 760px) {
+
+    body.app-shell > header {
+        align-items: flex-start;
+        padding: 12px 16px;
+    }
+
+    body.app-shell > header nav {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    body.app-shell > header nav a {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
     body.app-shell > main,
     body.app-shell > .container,
     body.app-shell > .dashboard-container,
     body.app-shell > .weekly-page {
-        width: auto !important;
+        width: calc(100% - 24px);
+        margin: 20px auto 25px;
+    }
+
+    body.app-shell .app-footer {
+        padding: 15px 12px;
+    }
+}
+
+/* ================= PRINT ================= */
+
+@media print {
+    body.app-shell > header,
+    body.app-shell .app-footer {
+        display: none !important;
+    }
+
+    body.app-shell > main,
+    body.app-shell > .container,
+    body.app-shell > .dashboard-container,
+    body.app-shell > .weekly-page {
+        width: 100% !important;
         margin: 0 !important;
     }
-}
-
-@media (max-width: 900px) {
-    body.app-shell { --shell-sidebar-width: 205px; }
-    body.app-shell header { padding: 0 18px; }
-    body.app-shell header h1 { font-size: 16px; }
-    body.app-shell > main,
-    body.app-shell > .container,
-    body.app-shell > .dashboard-container,
-    body.app-shell > .weekly-page,
-    body.app-shell main.container,
-    body.app-shell .dashboard-container,
-    body.app-shell .weekly-page {
-        margin-right: 22px;
-        margin-left: calc(var(--shell-sidebar-width) + 22px);
-    }
-    body.app-shell .app-footer {
-        margin-right: 22px;
-        margin-left: calc(var(--shell-sidebar-width) + 22px);
-    }
-}
-
-@media (max-width: 640px) {
-    body.app-shell { --shell-header-height: 64px; --shell-sidebar-width: 0px; }
-    body.app-shell header {
-        height: var(--shell-header-height);
-        min-height: var(--shell-header-height);
-        padding: 0 14px;
-    }
-    body.app-shell header h1 { font-size: 14px; }
-    body.app-shell header h1::before { width: 32px; height: 32px; flex-basis: 32px; }
-    body.app-shell header nav {
-        inset: var(--shell-header-height) 0 auto 0;
-        width: 100%;
-        height: auto;
-        max-height: 120px;
-        flex-direction: row;
-        gap: 5px;
-        padding: 9px 10px;
-        overflow-x: auto;
-        overflow-y: hidden;
-        border-right: 0;
-        border-bottom: 1px solid var(--shell-border);
-        box-shadow: 0 4px 12px rgba(28,49,79,.05);
-    }
-    body.app-shell header nav::before { display: none; }
-    body.app-shell header nav a {
-        flex: 0 0 auto;
-        min-height: 37px;
-        padding: 8px 11px;
-        white-space: nowrap;
-        font-size: 12px;
-    }
-    body.app-shell header nav a[href*="logout"] { margin-top: 0; }
-    body.app-shell > main,
-    body.app-shell > .container,
-    body.app-shell > .dashboard-container,
-    body.app-shell > .weekly-page,
-    body.app-shell main.container,
-    body.app-shell .dashboard-container,
-    body.app-shell .weekly-page {
-        width: auto;
-        margin: calc(var(--shell-header-height) + 65px) 12px 25px;
-    }
-    body.app-shell .app-footer { margin: 20px 12px 0; }
-    body.app-shell .dashboard-heading,
-    body.app-shell .page-header,
-    body.app-shell .weekly-page-header { align-items: flex-start; }
 }

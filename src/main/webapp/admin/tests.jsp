@@ -14,7 +14,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Weekly Tests | BTVP HIGH SCHOOL</title>
 
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/app-shell.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/admin-ui.css">
 
     <style>

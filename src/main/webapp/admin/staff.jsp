@@ -16,16 +16,15 @@
 
     <title>Staff Management | BTVP High School</title>
 
-    <link rel="stylesheet"
-          href="${pageContext.request.contextPath}/css/style.css">
-
+   <link rel="stylesheet"
+         href="${pageContext.request.contextPath}/css/app-shell.css">
     <script src="${pageContext.request.contextPath}/js/script.js"
             defer></script>
 
 </head>
 
 
-<body>
+<body class="app-shell">
 
 
 <%

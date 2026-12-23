@@ -1,0 +1,62 @@
+
+<%@ page import="com.college.model.User" %>
+<%
+    User shellUser = (User) session.getAttribute("user");
+    String shellRole = shellUser != null ? shellUser.getRole() : "";
+    String shellDashboard = "ADMIN".equals(shellRole)
+            ? "/admin/dashboard.jsp"
+            : "STAFF".equals(shellRole)
+                ? "/staff/dashboard.jsp"
+                : "/parent/dashboard.jsp";
+%>
+
+<header class="app-header">
+
+    <a class="app-brand"
+       href="${pageContext.request.contextPath}<%= shellDashboard %>">
+        <span class="brand-logo">B</span>
+        <span>BTVP HIGH SCHOOL</span>
+    </a>
+
+    <nav class="app-navigation" aria-label="Main navigation">
+
+        <a href="${pageContext.request.contextPath}<%= shellDashboard %>">
+            Home
+        </a>
+
+        <% if ("ADMIN".equals(shellRole) || "STAFF".equals(shellRole)) { %>
+
+            <a href="${pageContext.request.contextPath}/student">
+                Students
+            </a>
+
+            <a href="${pageContext.request.contextPath}/course">
+                Courses
+            </a>
+
+            <a href="${pageContext.request.contextPath}/weeklytest">
+                Weekly Tests
+            </a>
+
+            <% if ("ADMIN".equals(shellRole)) { %>
+                <a href="${pageContext.request.contextPath}/staff-management">
+                    Staff
+                </a>
+            <% } %>
+
+        <% } else if ("PARENT".equals(shellRole)) { %>
+
+            <a href="${pageContext.request.contextPath}/search-student.jsp">
+                Search Student
+            </a>
+
+        <% } %>
+
+        <a class="nav-logout"
+           href="${pageContext.request.contextPath}/logout">
+            Logout
+        </a>
+
+    </nav>
+
+</header>
