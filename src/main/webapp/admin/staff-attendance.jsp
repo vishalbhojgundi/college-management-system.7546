@@ -1,225 +1,280 @@
 
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page import="java.util.List" %>
+<%@ page import="com.college.model.User" %>
 
 <%
-    String token = (String) request.getAttribute("token");
+    User user = (User) session.getAttribute("user");
 
-    if (token == null) {
-        token = request.getParameter("token");
+    if (user == null || !"ADMIN".equalsIgnoreCase(user.getRole())) {
+        response.sendRedirect(request.getContextPath() + "/login.jsp");
+        return;
     }
 
-    if (token == null) {
-        token = "";
-    }
-
+    String qrToken = (String) request.getAttribute("qrToken");
     String message = (String) request.getAttribute("message");
+
+    List<String[]> attendanceList =
+        (List<String[]>) request.getAttribute("attendanceList");
+
+    // Use your computer's LAN IP, not localhost.
+    String serverHost = "10.170.63.210";
+
+    String attendanceUrl = "";
+
+    if (qrToken != null && !qrToken.trim().isEmpty()) {
+        attendanceUrl = "http://" + serverHost
+            + ":7546" + request.getContextPath()
+            + "/staff-attendance?token=" + qrToken;
+    }
 %>
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <title>Staff Attendance Management | BTVP HIGH SCHOOL</title>
 
-    <title>Staff Attendance | BTVP HIGH SCHOOL</title>
+    <link rel="stylesheet"
+          href="<%= request.getContextPath() %>/css/style.css">
+
+    <link rel="stylesheet"
+          href="<%= request.getContextPath() %>/css/admin-ui.css">
+
+    <link rel="stylesheet"
+          href="<%= request.getContextPath() %>/css/app-shell.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f2f5fa;
-            margin: 0;
+        .attendance-page {
+            max-width: 1100px;
+            margin: 30px auto;
             padding: 20px;
         }
 
-        .container {
-            max-width: 430px;
-            margin: 55px auto;
-        }
-
-        .card {
+        .attendance-card {
             background: white;
-            padding: 30px;
+            padding: 25px;
             border-radius: 12px;
-            box-shadow: 0 3px 15px rgba(0,0,0,.10);
-        }
-
-        .logo {
-            width: 55px;
-            height: 55px;
-            background: #183b70;
-            color: white;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            font-weight: bold;
-            margin: 0 auto 15px;
-        }
-
-        h2 {
-            color: #183b70;
-            text-align: center;
-            margin-bottom: 8px;
-        }
-
-        .subtitle {
-            color: #718096;
-            text-align: center;
             margin-bottom: 25px;
-            font-size: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.07);
         }
 
-        label {
-            display: block;
-            margin-top: 18px;
-            font-weight: bold;
-            color: #26364b;
+        .qr-container {
+            text-align: center;
+            margin: 25px auto;
         }
 
-        input {
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .qr-url {
             width: 100%;
-            padding: 13px;
-            margin-top: 8px;
-            border: 1px solid #ccd5e0;
+            padding: 12px;
+            border: 1px solid #ddd;
             border-radius: 6px;
-            font-size: 15px;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #1769aa;
-        }
-
-        button {
-            width: 100%;
-            margin-top: 25px;
-            padding: 14px;
-            background: #1769aa;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #104d80;
+            margin-top: 10px;
+            word-break: break-all;
         }
 
         .message {
-            margin-top: 20px;
-            padding: 12px;
+            padding: 13px;
+            margin-bottom: 20px;
             border-radius: 6px;
-            text-align: center;
-            background: #edf4ff;
+            background: #eaf3ff;
             color: #183b70;
-            font-weight: bold;
         }
 
-        .footer {
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .attendance-table th,
+        .attendance-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        .attendance-table th {
+            background: #f3f6fa;
+        }
+
+        .generate-btn {
+            border: none;
+            cursor: pointer;
+        }
+
+        .empty-message {
             text-align: center;
-            margin-top: 20px;
-            color: #8995a5;
-            font-size: 12px;
+            padding: 20px;
+            color: #777;
         }
-
     </style>
-
 </head>
 
-<body>
+<body class="app-shell">
 
-<div class="container">
+<%@ include file="/WEB-INF/jspf/app-header.jspf" %>
 
-    <div class="card">
+<main class="attendance-page">
 
-        <div class="logo">B</div>
+    <h2>Staff Attendance Management</h2>
 
-        <h2>Staff Attendance</h2>
+    <p>Generate today's QR code and manage staff attendance records.</p>
 
-        <p class="subtitle">
-            Enter your staff login details to mark today's attendance.
+    <% if (message != null) { %>
+        <div class="message">
+            <%= message %>
+        </div>
+    <% } %>
+
+    <section class="attendance-card">
+
+        <h3>Generate Staff Attendance QR Code</h3>
+
+        <p>
+            Staff members can scan this QR code using their mobile camera
+            and enter their login credentials.
         </p>
 
-        <% if (token == null || token.trim().isEmpty()) { %>
+        <form method="post"
+              action="<%= request.getContextPath() %>/staff-attendance">
 
-            <div class="message">
-                Invalid QR code. Please scan the Admin-generated QR code.
-            </div>
+            <input type="hidden" name="action" value="generate">
 
-        <% } else { %>
+            <button type="submit" class="btn generate-btn">
+                Generate New QR Code
+            </button>
 
-            <form method="post"
-                  action="<%= request.getContextPath() %>/staff-attendance">
+        </form>
 
-                <input type="hidden"
-                       name="action"
-                       value="mark">
+        <% if (qrToken != null && !qrToken.trim().isEmpty()) { %>
 
-                <input type="hidden"
-                       name="token"
-                       value="<%= token.replace("&", "&amp;")
-                                       .replace("\"", "&quot;")
-                                       .replace("<", "&lt;")
-                                       .replace(">", "&gt;") %>">
+            <div class="qr-container">
 
-                <label for="username">
-                    Staff Username
-                </label>
+                <h3>Today's Attendance QR Code</h3>
+
+                <div id="qrcode"></div>
+
+                <p>
+                    <strong>QR validity: 5 minutes</strong>
+                </p>
 
                 <input type="text"
-                       id="username"
-                       name="username"
-                       placeholder="Enter username"
-                       autocomplete="username"
-                       required>
+                       class="qr-url"
+                       id="attendanceUrl"
+                       value="<%= attendanceUrl %>"
+                       readonly>
 
-                <label for="password">
-                    Password
-                </label>
-
-                <input type="password"
-                       id="password"
-                       name="password"
-                       placeholder="Enter password"
-                       autocomplete="current-password"
-                       required>
-
-                <button type="submit">
-                    Submit Attendance
+                <button type="button"
+                        class="btn"
+                        onclick="copyAttendanceUrl()">
+                    Copy Attendance URL
                 </button>
 
-            </form>
-
-        <% } %>
-
-        <% if (message != null) { %>
-
-            <div class="message">
-                <%= message %>
             </div>
 
+            <script>
+                const attendanceUrl =
+                    "<%= attendanceUrl %>";
+
+                new QRCode(document.getElementById("qrcode"), {
+                    text: attendanceUrl,
+                    width: 220,
+                    height: 220,
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+
+                function copyAttendanceUrl() {
+                    const input =
+                        document.getElementById("attendanceUrl");
+
+                    input.select();
+                    input.setSelectionRange(0, 99999);
+
+                    navigator.clipboard.writeText(input.value)
+                        .then(() => alert("Attendance URL copied!"))
+                        .catch(() => alert("Please copy the URL manually."));
+                }
+            </script>
+
         <% } %>
 
-    </div>
+    </section>
 
-    <div class="footer">
-        BTVP HIGH SCHOOL<br>
-        Staff Attendance Management System
-    </div>
+    <section class="attendance-card">
 
-</div>
+        <h3>Staff Attendance Records</h3>
+
+        <div class="table-wrapper">
+
+            <table class="attendance-table">
+
+                <thead>
+                    <tr>
+                        <th>Sl. No.</th>
+                        <th>Staff Username</th>
+                        <th>Attendance Date</th>
+                        <th>Check-in Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                <%
+                    if (attendanceList != null && !attendanceList.isEmpty()) {
+
+                        int count = 1;
+
+                        for (String[] record : attendanceList) {
+                %>
+
+                    <tr>
+                        <td><%= count++ %></td>
+                        <td><%= record[0] %></td>
+                        <td><%= record[1] %></td>
+                        <td><%= record[2] %></td>
+                        <td><%= record[3] %></td>
+                    </tr>
+
+                <%
+                        }
+
+                    } else {
+                %>
+
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            No staff attendance records found.
+                        </td>
+                    </tr>
+
+                <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%@ include file="/WEB-INF/jspf/app-footer.jspf" %>
 
 </body>
 </html>
