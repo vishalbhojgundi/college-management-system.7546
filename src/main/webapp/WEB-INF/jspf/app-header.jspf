@@ -3,6 +3,7 @@
 <%
     User shellUser = (User) session.getAttribute("user");
     String shellRole = shellUser != null ? shellUser.getRole() : "";
+
     String shellDashboard = "ADMIN".equals(shellRole)
             ? "/admin/dashboard.jsp"
             : "STAFF".equals(shellRole)
@@ -39,10 +40,17 @@
             </a>
 
             <% if ("ADMIN".equals(shellRole)) { %>
+
                 <a href="${pageContext.request.contextPath}/staff-management">
                     Staff
                 </a>
+
             <% } %>
+
+            <!-- STAFF ATTENDANCE LINK -->
+            <a href="${pageContext.request.contextPath}/staff-attendance">
+                Attendance
+            </a>
 
         <% } else if ("PARENT".equals(shellRole)) { %>
 

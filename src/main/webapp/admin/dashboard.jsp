@@ -101,6 +101,20 @@
             </a>
         </article>
 
+        <!-- NEW STAFF ATTENDANCE CARD -->
+        <article class="action-card">
+            <div class="icon">📷</div>
+            <h3>Staff Attendance</h3>
+            <p>
+                Generate QR codes, record staff attendance
+                and view daily attendance records.
+            </p>
+            <a class="btn"
+               href="${pageContext.request.contextPath}/staff-attendance">
+                Manage Attendance
+            </a>
+        </article>
+
     </section>
 
     <section class="card overview-card">
@@ -109,7 +123,7 @@
 
         <p>
             Use the modules above to manage student information,
-            courses, assessments and staff accounts.
+            courses, assessments, staff accounts and attendance.
         </p>
 
         <div class="grid-3">
@@ -125,8 +139,8 @@
             </div>
 
             <div>
-                <span class="badge">Admin Access</span>
-                <p>Manage staff accounts and school records.</p>
+                <span class="badge">Staff Attendance</span>
+                <p>Manage staff attendance using QR codes.</p>
             </div>
 
         </div>

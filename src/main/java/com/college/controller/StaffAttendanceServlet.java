@@ -1,3 +1,4 @@
+
 package com.college.controller;
 
 import com.college.dao.StaffAttendanceDAO;
@@ -11,6 +12,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+import java.util.List;
 
 @WebServlet("/staff-attendance")
 public class StaffAttendanceServlet extends HttpServlet {
@@ -20,149 +22,124 @@ public class StaffAttendanceServlet extends HttpServlet {
     private final StaffAttendanceDAO attendanceDAO =
             new StaffAttendanceDAO();
 
-    private User getLoggedInUser(HttpServletRequest req) {
+    @Override
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response)
+            throws ServletException, IOException {
 
-        HttpSession session = req.getSession(false);
+        HttpSession session = request.getSession(false);
 
         if (session == null) {
-            return null;
+            response.sendRedirect(request.getContextPath() + "/login.jsp");
+            return;
         }
 
-        return (User) session.getAttribute("user");
-    }
-
-    private boolean isAdmin(HttpServletRequest req) {
-
-        User user = getLoggedInUser(req);
-
-        return user != null && "ADMIN".equals(user.getRole());
-    }
-
-    private boolean isStaff(HttpServletRequest req) {
-
-        User user = getLoggedInUser(req);
-
-        return user != null && "STAFF".equals(user.getRole());
-    }
-
-    @Override
-    protected void doGet(
-            HttpServletRequest req,
-            HttpServletResponse resp)
-            throws ServletException, IOException {
-
-        User user = getLoggedInUser(req);
+        User user = (User) session.getAttribute("user");
 
         if (user == null) {
-            resp.sendRedirect(
-                    req.getContextPath() + "/login.jsp");
+            response.sendRedirect(request.getContextPath() + "/login.jsp");
             return;
         }
 
-        if ("ADMIN".equals(user.getRole())) {
+        String role = user.getRole();
 
-            req.setAttribute(
-                    "attendanceList",
-                    attendanceDAO.getAllAttendance());
+        if ("ADMIN".equalsIgnoreCase(role)) {
 
-            req.getRequestDispatcher(
-                            "/admin/staff-attendance.jsp")
-                    .forward(req, resp);
+            List<String[]> attendanceList =
+                    attendanceDAO.getAllAttendance();
 
-            return;
+            request.setAttribute("attendanceList", attendanceList);
+
+            request.getRequestDispatcher(
+                    "/admin/staff-attendance.jsp"
+            ).forward(request, response);
+
+        } else if ("STAFF".equalsIgnoreCase(role)) {
+
+            request.getRequestDispatcher(
+                    "/staff/attendance.jsp"
+            ).forward(request, response);
+
+        } else {
+
+            response.sendError(HttpServletResponse.SC_FORBIDDEN);
         }
-
-        if ("STAFF".equals(user.getRole())) {
-
-            req.getRequestDispatcher(
-                            "/staff/attendance.jsp")
-                    .forward(req, resp);
-
-            return;
-        }
-
-        resp.sendRedirect(
-                req.getContextPath() + "/login.jsp");
     }
 
     @Override
-    protected void doPost(
-            HttpServletRequest req,
-            HttpServletResponse resp)
+    protected void doPost(HttpServletRequest request,
+                          HttpServletResponse response)
             throws ServletException, IOException {
 
-        String action = req.getParameter("action");
+        HttpSession session = request.getSession(false);
 
-        /*
-         * ADMIN: Generate QR code.
-         */
+        if (session == null) {
+            response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+            return;
+        }
+
+        User user = (User) session.getAttribute("user");
+
+        if (user == null) {
+            response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+            return;
+        }
+
+        String action = request.getParameter("action");
+
         if ("generate".equals(action)) {
 
-            if (!isAdmin(req)) {
-                resp.sendError(HttpServletResponse.SC_FORBIDDEN);
+            if (!"ADMIN".equalsIgnoreCase(user.getRole())) {
+                response.sendError(HttpServletResponse.SC_FORBIDDEN);
                 return;
             }
-
-            User admin = getLoggedInUser(req);
 
             String token =
-                    attendanceDAO.createQrSession(
-                            admin.getUserId());
+                    attendanceDAO.createQrSession(user.getUserId());
 
             if (token == null) {
-                resp.sendRedirect(
-                        req.getContextPath()
-                                + "/staff-attendance?status=error");
-                return;
+                request.setAttribute("message",
+                        "Unable to generate QR code. Please try again.");
+
+            } else {
+                request.setAttribute("qrToken", token);
             }
 
-            req.setAttribute("qrToken", token);
-
-            req.setAttribute(
+            request.setAttribute(
                     "attendanceList",
-                    attendanceDAO.getAllAttendance());
+                    attendanceDAO.getAllAttendance()
+            );
 
-            req.getRequestDispatcher(
-                            "/admin/staff-attendance.jsp")
-                    .forward(req, resp);
+            request.getRequestDispatcher(
+                    "/admin/staff-attendance.jsp"
+            ).forward(request, response);
 
-            return;
-        }
+        } else if ("mark".equals(action)) {
 
-        /*
-         * STAFF: Mark attendance.
-         */
-        if ("mark".equals(action)) {
-
-            if (!isStaff(req)) {
-                resp.setStatus(
-                        HttpServletResponse.SC_FORBIDDEN);
-                resp.getWriter().write("UNAUTHORIZED");
+            if (!"STAFF".equalsIgnoreCase(user.getRole())) {
+                response.sendError(HttpServletResponse.SC_FORBIDDEN);
                 return;
             }
 
-            User staff = getLoggedInUser(req);
-
-            String token = req.getParameter("token");
+            String token = request.getParameter("token");
 
             if (token == null || token.trim().isEmpty()) {
-                resp.getWriter().write("INVALID");
+                response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                response.setContentType("text/plain;charset=UTF-8");
+                response.getWriter().write("INVALID");
                 return;
             }
 
-            String result =
-                    attendanceDAO.markAttendance(
-                            staff.getUserId(),
-                            token.trim());
+            String result = attendanceDAO.markAttendance(
+                    user.getUserId(),
+                    token.trim()
+            );
 
-            resp.setContentType("text/plain");
-            resp.setCharacterEncoding("UTF-8");
+            response.setContentType("text/plain;charset=UTF-8");
+            response.getWriter().write(result);
 
-            resp.getWriter().write(result);
-
-            return;
+        } else {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
         }
-
-        resp.sendError(HttpServletResponse.SC_BAD_REQUEST);
     }
 }
