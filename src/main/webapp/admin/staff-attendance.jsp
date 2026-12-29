@@ -188,9 +188,8 @@
             </div>
 
             <script>
-                const attendanceUrl =
-                    "<%= attendanceUrl %>";
-
+               const attendanceUrl =
+                   "http://10.250.82.210:7546/college_management_system/staff-attendance?token=<%= qrToken %>";
                 new QRCode(document.getElementById("qrcode"), {
                     text: attendanceUrl,
                     width: 220,
