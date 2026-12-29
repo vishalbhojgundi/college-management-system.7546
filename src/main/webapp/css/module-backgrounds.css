@@ -1,0 +1,94 @@
+
+/* =========================================
+   COLLEGE MANAGEMENT SYSTEM
+   MODULE BACKGROUND IMAGES
+   ========================================= */
+
+body.student-management-page,
+body.course-management-page,
+body.weekly-test-page,
+body.staff-management-page,
+body.attendance-management-page,
+body.staff-attendance-form-page {
+
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Student Management */
+body.student-management-page {
+    background-image:
+        linear-gradient(rgba(12, 28, 50, 0.48),
+                        rgba(12, 28, 50, 0.48)),
+        url("../images/student-background.png");
+}
+
+/* Course Management */
+body.course-management-page {
+    background-image:
+        linear-gradient(rgba(12, 28, 50, 0.48),
+                        rgba(12, 28, 50, 0.48)),
+        url("../images/course-background.png");
+}
+
+/* Weekly Test Management */
+body.weekly-test-page {
+    background-image:
+        linear-gradient(rgba(12, 28, 50, 0.48),
+                        rgba(12, 28, 50, 0.48)),
+        url("../images/weekly-test-background.png");
+}
+
+/* Staff Management */
+body.staff-management-page {
+    background-image:
+        linear-gradient(rgba(12, 28, 50, 0.48),
+                        rgba(12, 28, 50, 0.48)),
+        url("../images/staff-background.png");
+}
+
+/* Admin Staff Attendance */
+body.attendance-management-page {
+    background-image:
+        linear-gradient(rgba(12, 28, 50, 0.48),
+                        rgba(12, 28, 50, 0.48)),
+        url("../images/attendance-background.png");
+}
+
+/* Staff QR Attendance Form */
+body.staff-attendance-form-page {
+    background-image:
+        linear-gradient(rgba(12, 28, 50, 0.48),
+                        rgba(12, 28, 50, 0.48)),
+        url("../images/attendance-background.png");
+}
+
+/* Keep content panels readable */
+body.student-management-page .card,
+body.student-management-page .content-panel,
+body.course-management-page .card,
+body.course-management-page .content-panel,
+body.weekly-test-page .card,
+body.weekly-test-page .weekly-card,
+body.weekly-test-page .content-panel,
+body.staff-management-page .card,
+body.staff-management-page .content-panel,
+body.attendance-management-page .card,
+body.attendance-management-page .content-panel {
+    background-color: rgba(255, 255, 255, 0.96);
+}
+
+/* Mobile support */
+@media (max-width: 600px) {
+    body.student-management-page,
+    body.course-management-page,
+    body.weekly-test-page,
+    body.staff-management-page,
+    body.attendance-management-page,
+    body.staff-attendance-form-page {
+        background-attachment: scroll;
+    }
+}

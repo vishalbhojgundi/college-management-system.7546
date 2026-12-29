@@ -39,7 +39,8 @@
 
     <link rel="stylesheet"
           href="<%= request.getContextPath() %>/css/style.css">
-
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/module-backgrounds.css">
     <link rel="stylesheet"
           href="<%= request.getContextPath() %>/css/admin-ui.css">
 

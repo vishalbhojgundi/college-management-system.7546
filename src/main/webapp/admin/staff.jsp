@@ -15,7 +15,8 @@
 
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/style.css">
-
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/module-backgrounds.css">
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/admin-ui.css">
 

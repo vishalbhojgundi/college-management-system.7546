@@ -27,7 +27,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Staff Attendance | BTVP HIGH SCHOOL</title>
-
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/module-backgrounds.css">
     <style>
         * {
             box-sizing: border-box;

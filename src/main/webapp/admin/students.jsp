@@ -15,6 +15,8 @@
 
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/admin-ui.css">
+          <link rel="stylesheet"
+                href="${pageContext.request.contextPath}/css/module-backgrounds.css">
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/app-shell.css">
     <script src="${pageContext.request.contextPath}/js/script.js" defer></script>
