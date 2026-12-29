@@ -110,7 +110,7 @@
     </style>
 </head>
 
-<body class="app-shell">
+<body class="app-shell staff-management-page">
 
 <%
     User admin = (User) session.getAttribute("user");

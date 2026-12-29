@@ -127,7 +127,7 @@
     </style>
 </head>
 
-<body>
+<body class="staff-attendance-form-page">
 
 <div class="container">
 

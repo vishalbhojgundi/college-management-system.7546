@@ -1,94 +1,93 @@
+/* =====================================================
+   BTVP HIGH SCHOOL
+   INDIVIDUAL BACKGROUND IMAGES FOR ALL MODULES
+   ===================================================== */
 
-/* =========================================
-   COLLEGE MANAGEMENT SYSTEM
-   MODULE BACKGROUND IMAGES
-   ========================================= */
-
+/* Common background settings */
 body.student-management-page,
 body.course-management-page,
 body.weekly-test-page,
 body.staff-management-page,
 body.attendance-management-page,
-body.staff-attendance-form-page {
+body.staff-attendance-form-page,
+body.admin-dashboard {
+    min-height: 100vh !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
 
-    min-height: 100vh;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+/* Dashboard */
+body.admin-dashboard {
+    background-image:
+        linear-gradient(rgba(12, 28, 50, 0.42), rgba(12, 28, 50, 0.42)),
+        url("../images/school-background.jpg") !important;
 }
 
 /* Student Management */
 body.student-management-page {
     background-image:
-        linear-gradient(rgba(12, 28, 50, 0.48),
-                        rgba(12, 28, 50, 0.48)),
-        url("../images/student-background.png");
+        linear-gradient(rgba(12, 28, 50, 0.38), rgba(12, 28, 50, 0.38)),
+        url("../images/student-background.png") !important;
 }
 
 /* Course Management */
 body.course-management-page {
     background-image:
-        linear-gradient(rgba(12, 28, 50, 0.48),
-                        rgba(12, 28, 50, 0.48)),
-        url("../images/course-background.png");
+        linear-gradient(rgba(12, 28, 50, 0.38), rgba(12, 28, 50, 0.38)),
+        url("../images/course-background.png") !important;
 }
 
 /* Weekly Test Management */
 body.weekly-test-page {
     background-image:
-        linear-gradient(rgba(12, 28, 50, 0.48),
-                        rgba(12, 28, 50, 0.48)),
-        url("../images/weekly-test-background.png");
+        linear-gradient(rgba(12, 28, 50, 0.38), rgba(12, 28, 50, 0.38)),
+        url("../images/weekly-test-background.png") !important;
 }
 
 /* Staff Management */
 body.staff-management-page {
     background-image:
-        linear-gradient(rgba(12, 28, 50, 0.48),
-                        rgba(12, 28, 50, 0.48)),
-        url("../images/staff-background.png");
+        linear-gradient(rgba(12, 28, 50, 0.38), rgba(12, 28, 50, 0.38)),
+        url("../images/staff-background.png") !important;
 }
 
 /* Admin Staff Attendance */
 body.attendance-management-page {
     background-image:
-        linear-gradient(rgba(12, 28, 50, 0.48),
-                        rgba(12, 28, 50, 0.48)),
-        url("../images/attendance-background.png");
+        linear-gradient(rgba(12, 28, 50, 0.38), rgba(12, 28, 50, 0.38)),
+        url("../images/attendance-background.png") !important;
 }
 
-/* Staff QR Attendance Form */
+/* Staff Attendance Form */
 body.staff-attendance-form-page {
     background-image:
-        linear-gradient(rgba(12, 28, 50, 0.48),
-                        rgba(12, 28, 50, 0.48)),
-        url("../images/attendance-background.png");
+        linear-gradient(rgba(12, 28, 50, 0.38), rgba(12, 28, 50, 0.38)),
+        url("../images/attendance-background.png") !important;
 }
 
-/* Keep content panels readable */
+/* Keep content cards readable */
 body.student-management-page .card,
-body.student-management-page .content-panel,
 body.course-management-page .card,
-body.course-management-page .content-panel,
 body.weekly-test-page .card,
-body.weekly-test-page .weekly-card,
-body.weekly-test-page .content-panel,
 body.staff-management-page .card,
-body.staff-management-page .content-panel,
 body.attendance-management-page .card,
-body.attendance-management-page .content-panel {
-    background-color: rgba(255, 255, 255, 0.96);
+body.admin-dashboard .action-card,
+body.admin-dashboard .overview-card,
+body.staff-attendance-form-page .card {
+    background-color: rgba(255, 255, 255, 0.96) !important;
 }
 
 /* Mobile support */
-@media (max-width: 600px) {
+@media (max-width: 760px) {
     body.student-management-page,
     body.course-management-page,
     body.weekly-test-page,
     body.staff-management-page,
     body.attendance-management-page,
-    body.staff-attendance-form-page {
-        background-attachment: scroll;
+    body.staff-attendance-form-page,
+    body.admin-dashboard {
+        background-attachment: scroll !important;
     }
 }

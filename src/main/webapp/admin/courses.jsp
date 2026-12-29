@@ -19,7 +19,7 @@
     <script src="${pageContext.request.contextPath}/js/script.js" defer></script>
 </head>
 
-<body class="app-shell">
+<body class="app-shell course-management-page">
 
 <%
     User user = (User) session.getAttribute("user");

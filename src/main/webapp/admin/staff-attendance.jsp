@@ -125,7 +125,7 @@
     </style>
 </head>
 
-<body class="app-shell">
+<body class="app-shell attendance-management-page">
 
 <%@ include file="/WEB-INF/jspf/app-header.jspf" %>
 

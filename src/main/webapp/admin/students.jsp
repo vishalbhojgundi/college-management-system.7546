@@ -593,7 +593,7 @@
     </style>
 </head>
 
-<body class="app-shell">
+<body class="app-shell student-management-page">
 
 <%
     User user = (session != null)

@@ -22,7 +22,7 @@
           href="${pageContext.request.contextPath}/css/app-shell.css">
 </head>
 
-<body class="app-shell">
+<body class="app-shell weekly-test-page">
 
 <%
     User user = (session != null)
