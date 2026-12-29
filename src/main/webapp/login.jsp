@@ -15,11 +15,28 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/app-shell.css">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body.login-screen {
             display: flex;
             flex-direction: column;
             min-height: 100vh;
-            background: #f3f6fb;
+            margin: 0;
+
+            /* Full-screen background image */
+            background:
+                linear-gradient(
+                    rgba(8, 24, 48, 0.48),
+                    rgba(8, 24, 48, 0.48)
+                ),
+                url("<%= request.getContextPath() %>/images/login-background.webp");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
         }
 
         body.login-screen > header {
@@ -35,6 +52,7 @@
             max-width: none !important;
             margin: 0 !important;
             padding: 45px 20px;
+            background: transparent;
         }
 
         .login-box {
@@ -44,10 +62,14 @@
 
         .login-card {
             padding: 36px;
-            border: 1px solid #e0e7f0;
+            border: 1px solid rgba(255,255,255,.65);
             border-radius: 17px;
-            background: #fff;
-            box-shadow: 0 18px 55px rgba(21,52,91,.12);
+
+            /* Slightly transparent login card */
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(10px);
+
+            box-shadow: 0 18px 55px rgba(0,0,0,.25);
         }
 
         .login-logo {
@@ -136,6 +158,10 @@
         }
 
         @media(max-width:600px) {
+            body.login-screen {
+                background-attachment: scroll;
+            }
+
             body.login-screen > main.login-page {
                 padding: 25px 15px;
             }
